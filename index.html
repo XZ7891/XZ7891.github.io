@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eef4fc">
+<meta name="description" content="T^T项目官方导航页">
+<title>T^T项目官网</title>
+<link rel="dns-prefetch" href="https://i.imgs.ovh">
+<link rel="preconnect" href="https://api.qrserver.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<!-- Font Awesome 6 品牌图标库 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- 首屏前先还原主题，避免闪烁 -->
+<script>
+(function () {
+    try {
+        var t = localStorage.getItem('tt-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+})();
+</script>
+
+<style>
+    /* ============================================================
+       Liquid Glass — 弹窗 morph 精修版
+       位移与缩放分层：wrap 位移 + modal 缩放 + 圆角 morph
+       ============================================================ */
+    :root {
+        --ink:        #16304d;
+        --ink-soft:   #446383;
+        --ink-mute:   #6a85a0;
+        --accent:     #2a6b9e;
+        --accent-2:   #3d8ecf;
+
+        --glass:        rgba(247, 251, 255, .62);
+        --glass-border: rgba(255, 255, 255, .58);
+        --glass-hl:     rgba(255, 255, 255, .42);
+        --glass-shadow: 0 6px 20px rgba(20, 50, 90, .06), 0 1px 3px rgba(20, 50, 90, .04);
+        --blur:         28px;
+        --sat:          160%;
+        --brt:          1.01;
+
+        --surface:      rgba(255, 255, 255, .50);
+        --surface-hover:rgba(255, 255, 255, .80);
+        --badge-bg:     rgba(42, 107, 158, .13);
+        --chip-1:       #dceafb;
+        --chip-2:       #c6dcf1;
+        --avatar-1:     #dceafb;
+        --avatar-2:     #bcd8f2;
+        --bar-bg:       rgba(242, 249, 255, .64);
+
+        --line:         rgba(255, 255, 255, .55);
+
+        --r-xl: 44px;
+        --r-lg: 34px;
+        --r-md: 24px;
+        --r-sm: 18px;
+
+        --shadow-1: 0 6px 18px rgba(20, 50, 90, .06);
+        --shadow-2: 0 12px 28px rgba(20, 50, 90, .10);
+        --shadow-btn: 0 1px 2px rgba(20, 50, 90, .04), 0 4px 12px rgba(20, 50, 90, .06);
+        --shadow-btn-hover: 0 2px 5px rgba(20, 50, 90, .06), 0 10px 22px rgba(20, 50, 90, .11);
+
+        --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-fast: cubic-bezier(0.4, 0, 0.2, 1);
+        /* 位移曲线：快速起步，慢收尾 */
+        --ease-slide-in:  cubic-bezier(0.32, 0.72, 0, 1);
+        --ease-slide-out: cubic-bezier(0.32, 0, 0.28, 1);
+        /* 缩放曲线：稍慢跟到位，平滑 */
+        --ease-scale-in:  cubic-bezier(0.28, 0.85, 0.32, 1);
+
+        --page-1: #eef4fc;
+        --page-2: #e1eaf6;
+        --orb-1: rgba(178, 210, 246, .50);
+        --orb-2: rgba(198, 222, 250, .46);
+        --orb-3: rgba(160, 205, 250, .34);
+
+        --brand-qq: #12b7f5;
+        --brand-tg: #229ed9;
+        --brand-ks: #ff5000;
+    }
+
+    [data-theme="dark"] {
+        --ink:        #dce9f8;
+        --ink-soft:   #a3b9d1;
+        --ink-mute:   #7b93ac;
+        --accent:     #71b6ea;
+        --accent-2:   #93ccf5;
+
+        --glass:        rgba(24, 36, 54, .62);
+        --glass-border: rgba(255, 255, 255, .12);
+        --glass-hl:     rgba(255, 255, 255, .10);
+        --glass-shadow: 0 6px 20px rgba(0, 0, 0, .30), 0 1px 3px rgba(0, 0, 0, .18);
+
+        --surface:      rgba(255, 255, 255, .06);
+        --surface-hover:rgba(255, 255, 255, .12);
+        --badge-bg:     rgba(113, 182, 234, .15);
+        --chip-1:       rgba(120, 175, 225, .22);
+        --chip-2:       rgba(85, 135, 195, .12);
+        --avatar-1:     rgba(120, 175, 225, .26);
+        --avatar-2:     rgba(70, 120, 180, .16);
+        --bar-bg:       rgba(18, 28, 44, .68);
+
+        --line:         rgba(255, 255, 255, .10);
+
+        --shadow-1: 0 6px 18px rgba(0, 0, 0, .26);
+        --shadow-2: 0 12px 28px rgba(0, 0, 0, .38);
+        --shadow-btn: 0 1px 2px rgba(0, 0, 0, .18), 0 4px 12px rgba(0, 0, 0, .22);
+        --shadow-btn-hover: 0 2px 5px rgba(0, 0, 0, .24), 0 10px 22px rgba(0, 0, 0, .34);
+
+        --page-1: #0b1420;
+        --page-2: #111d2c;
+        --orb-1: rgba(46, 94, 148, .36);
+        --orb-2: rgba(38, 78, 128, .32);
+        --orb-3: rgba(28, 68, 116, .26);
+    }
+
+    @supports not ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+        :root              { --glass: rgba(247, 251, 255, .94); }
+        [data-theme="dark"]{ --glass: rgba(24, 36, 54, .94); }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    ::selection {
+        background: var(--accent);
+        color: #fff;
+    }
+    [data-theme="dark"] ::selection {
+        background: var(--accent-2);
+        color: #0b1420;
+    }
+
+    body {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 24px 20px calc(108px + env(safe-area-inset-bottom, 0px));
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+                     "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+        letter-spacing: -0.005em;
+        color: var(--ink);
+        background: var(--page-1);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: contain;
+        transition: background .55s ease, color .55s ease;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background:
+            radial-gradient(circle at 12% 12%, var(--orb-1), transparent 55%),
+            radial-gradient(circle at 88% 88%, var(--orb-2), transparent 55%),
+            linear-gradient(150deg, var(--page-1) 0%, var(--page-2) 100%);
+        transition: background .55s ease;
+    }
+
+    body.is-hidden *,
+    body.is-hidden *::before,
+    body.is-hidden *::after {
+        animation-play-state: paused !important;
+    }
+
+    .bg-orbs {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+    }
+    .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: .42;
+        transition: opacity .5s ease, filter .5s ease;
+        will-change: transform, opacity, filter;
+    }
+    .orb-1 { width: 360px; height: 360px; top: -100px; left: -80px;  background: var(--orb-3); animation: drift 26s ease-in-out infinite; }
+    .orb-2 { width: 300px; height: 300px; bottom: -80px; right: -60px; background: var(--orb-2); animation: drift 30s ease-in-out infinite reverse; }
+    .orb-3 { width: 240px; height: 240px; top: 45%; left: 55%;      background: var(--orb-1); animation: drift 34s ease-in-out infinite; }
+
+    @keyframes drift {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50%      { transform: translate3d(22px, -18px, 0) scale(1.06); }
+    }
+
+    body.modal-active .orb {
+        opacity: .18;
+        filter: blur(110px);
+    }
+
+    .glass-container {
+        transition:
+            transform .55s var(--ease-slide-in),
+            opacity   .55s ease;
+        will-change: transform, opacity;
+    }
+    body.modal-active .glass-container {
+        transform: scale(0.975);
+        opacity: 0.72;
+    }
+
+    body.no-scroll { overflow: hidden; }
+
+    a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 5px rgba(42, 107, 158, .14);
+        border-radius: 8px;
+    }
+    [data-theme="dark"] a:focus-visible,
+    [data-theme="dark"] button:focus-visible {
+        box-shadow: 0 0 0 5px rgba(113, 182, 234, .20);
+    }
+
+    /* ============================================================
+       主题切换 — View Transitions 圆形扩散
+       ============================================================ */
+    @supports (view-transition-name: none) {
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+        ::view-transition-old(root) { z-index: 1; }
+        ::view-transition-new(root) { z-index: 2; }
+    }
+
+    html.vt-active,
+    html.vt-active *,
+    html.vt-active *::before,
+    html.vt-active *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+    }
+
+    /* ===================== 跳过导航 ===================== */
+    .skip-link {
+        position: fixed;
+        top: -70px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4000;
+        padding: 10px 22px;
+        border-radius: 0 0 18px 18px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgba(20, 50, 90, .2);
+        transition: top .22s ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        z-index: 150;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        box-shadow: 0 0 8px rgba(42, 107, 158, .4);
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform .1s linear;
+        pointer-events: none;
+        border-radius: 0 3px 3px 0;
+    }
+
+    .glass {
+        position: relative;
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, .16) 0%,
+                rgba(255, 255, 255, .04) 22%,
+                transparent 48%),
+            var(--glass);
+        -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--sat)) brightness(var(--brt));
+        backdrop-filter: blur(var(--blur)) saturate(var(--sat)) brightness(var(--brt));
+        border: .5px solid var(--glass-border);
+        box-shadow:
+            var(--glass-shadow),
+            inset 0 1px 0 var(--glass-hl);
+        transition: background .55s ease, border-color .55s ease, box-shadow .55s ease;
+    }
+
+    [data-theme="dark"] .glass {
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, .05) 0%,
+                transparent 40%),
+            var(--glass);
+    }
+
+    .glass-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    .header-glass {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 26px;
+        border-radius: var(--r-xl);
+    }
+    .header-glass::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 65%;
+        height: 1px;
+        background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, .80) 50%,
+            transparent 100%);
+        opacity: .70;
+        pointer-events: none;
+        z-index: 1;
+        border-radius: 2px;
+    }
+    [data-theme="dark"] .header-glass::before {
+        background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, .26) 50%,
+            transparent 100%);
+        opacity: .60;
+    }
+
+    .brand { min-width: 0; }
+
+    .logo {
+        font-size: 26px;
+        font-weight: 650;
+        letter-spacing: -.4px;
+        background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 60%, var(--accent-2) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .brand-sub {
+        position: relative;
+        margin-top: 4px;
+        padding-left: 14px;
+        font-size: 11px;
+        letter-spacing: .6px;
+        color: var(--ink-mute);
+        text-transform: uppercase;
+    }
+    .brand-sub::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+    }
+
+    .header-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border-radius: 40px;
+        background: var(--surface);
+        border: .5px solid var(--line);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .40);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        transition: background .55s ease;
+    }
+    .pill i { font-size: 13px; opacity: .8; }
+
+    #clockDisplay {
+        animation: clockGlow 3s ease-in-out infinite;
+    }
+    @keyframes clockGlow {
+        0%, 100% { text-shadow: 0 0 0 transparent; }
+        50%      { text-shadow: 0 0 8px rgba(42, 107, 158, .35); }
+    }
+    [data-theme="dark"] #clockDisplay {
+        animation: clockGlowDark 3s ease-in-out infinite;
+    }
+    @keyframes clockGlowDark {
+        0%, 100% { text-shadow: 0 0 0 transparent; }
+        50%      { text-shadow: 0 0 8px rgba(113, 182, 234, .40); }
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: .5px solid var(--line);
+        background: var(--surface);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .50),
+            0 1px 2px rgba(20, 50, 90, .05);
+        color: var(--accent);
+        font-size: 15px;
+        cursor: pointer;
+        transition: background .2s ease, transform .18s var(--ease-fast),
+                    color .55s ease, box-shadow .2s ease;
+    }
+    .icon-btn:active {
+        transform: scale(.96);
+        background: var(--surface-hover);
+    }
+
+    .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 40px;
+        background: var(--surface);
+        border: .5px solid var(--line);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .40);
+        transition: background .55s ease;
+    }
+    .status-value {
+        font-size: 15px;
+        font-weight: 620;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: .2px;
+        white-space: nowrap;
+    }
+    .status-label { font-size: 13px; color: var(--ink-soft); }
+
+    .status-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: #3dbb6a;
+        animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse {
+        0%        { box-shadow: 0 0 0 0 rgba(61, 187, 106, .40); }
+        70%, 100% { box-shadow: 0 0 0 8px rgba(61, 187, 106, 0); }
+    }
+
+    .two-columns {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        min-width: 0;
+    }
+
+    .profile-card {
+        padding: 28px 20px 24px;
+        border-radius: var(--r-lg);
+        text-align: center;
+        align-self: start;
+        position: sticky;
+        top: 24px;
+    }
+
+    .avatar-ring {
+        position: relative;
+        width: 122px;
+        height: 122px;
+        margin: 0 auto 20px;
+        padding: 3px;
+        border-radius: 50%;
+        background: linear-gradient(140deg, #8dc4f0, #c9e4ff 45%, #6fb0e0);
+        box-shadow:
+            0 8px 20px rgba(42, 107, 158, .14),
+            inset 0 1px 0 rgba(255, 255, 255, .70);
+        isolation: isolate;
+    }
+    .avatar-ring::before {
+        content: '';
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 68%);
+        filter: blur(12px);
+        opacity: .14;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    [data-theme="dark"] .avatar-ring {
+        background: linear-gradient(140deg, rgba(120,175,225,.45), rgba(180,215,255,.26) 45%, rgba(70,120,180,.38));
+        box-shadow:
+            0 8px 20px rgba(0, 0, 0, .34),
+            inset 0 1px 0 rgba(255, 255, 255, .10);
+    }
+    [data-theme="dark"] .avatar-ring::before { opacity: .18; }
+
+    .avatar-glass {
+        position: relative;
+        width: 100%; height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        background: linear-gradient(160deg, var(--avatar-1), var(--avatar-2));
+        border: 1px solid var(--line);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, .30);
+    }
+    .avatar-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 32px;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: 1px;
+    }
+    .avatar-glass img {
+        position: relative;
+        display: block;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        filter: blur(10px);
+        transform: scale(1.06);
+        transition: filter .55s ease, transform .55s ease;
+    }
+    .avatar-glass img.is-loaded {
+        filter: blur(0);
+        transform: scale(1);
+    }
+
+    .profile-name-row {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+    .profile-name {
+        font-size: 26px;
+        font-weight: 640;
+        letter-spacing: -.3px;
+        background: linear-gradient(135deg, var(--ink), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    .verified-badge {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #fff;
+        font-size: 10px;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .45),
+            0 2px 6px rgba(42, 107, 158, .28);
+    }
+    .verified-badge::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent);
+        opacity: 0;
+        animation: badgePulse 3.2s ease-out infinite;
+        pointer-events: none;
+    }
+    @keyframes badgePulse {
+        0%   { opacity: .55; transform: scale(1); }
+        60%  { opacity: 0;   transform: scale(1.7); }
+        100% { opacity: 0;   transform: scale(1.7); }
+    }
+
+    .profile-role {
+        display: inline-block;
+        margin: 8px 0 12px;
+        padding: 4px 16px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--accent);
+        background: var(--badge-bg);
+        transition: background .55s ease;
+    }
+    .profile-desc {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+    }
+
+    .visit-info {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        max-width: 100%;
+        margin-top: 14px;
+        padding: 5px 14px;
+        border-radius: 30px;
+        background: var(--surface);
+        border: .5px solid var(--line);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--ink-soft);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: background .55s ease;
+    }
+    .visit-info i {
+        font-size: 10px;
+        opacity: .7;
+        flex: 0 0 auto;
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: .5px solid var(--line);
+    }
+    .mini-btn {
+        flex: 1 1 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 6px;
+        border-radius: 14px;
+        border: .5px solid var(--line);
+        background: var(--surface);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .40),
+            0 1px 2px rgba(20, 50, 90, .04);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 520;
+        font-family: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background .2s ease, transform .18s var(--ease-fast),
+                    box-shadow .2s ease;
+    }
+    .mini-btn:active {
+        transform: scale(.97);
+        background: var(--surface-hover);
+    }
+    .mini-btn i { font-size: 12px; }
+
+    .section,
+    .device-info {
+        position: relative;
+        overflow: hidden;
+        padding: 18px 22px;
+        border-radius: var(--r-lg);
+    }
+
+    .section::before,
+    .device-info::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 14%;
+        right: 14%;
+        height: 1px;
+        background: linear-gradient(90deg,
+            transparent,
+            var(--accent) 30%,
+            var(--accent-2) 70%,
+            transparent);
+        opacity: .26;
+        pointer-events: none;
+        z-index: 1;
+        transition: opacity .3s ease;
+    }
+
+    .section-header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+    }
+    .section-header::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: linear-gradient(90deg, var(--line) 0%, transparent 85%);
+    }
+
+    .icon-blur {
+        position: relative;
+        flex: 0 0 auto;
+        width: 44px; height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        color: var(--accent);
+        background: linear-gradient(160deg, var(--chip-1), var(--chip-2));
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .55),
+            0 1px 3px rgba(20, 50, 90, .06);
+        transition: background .55s ease;
+    }
+
+    .section-title {
+        font-size: 19px;
+        font-weight: 640;
+        letter-spacing: -.2px;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+    }
+
+    .section-tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: .4px;
+        color: var(--accent);
+        background: var(--badge-bg);
+        text-transform: uppercase;
+    }
+
+    .ico    { width: 24px; height: 24px; display: block; }
+    .ico-sm { width: 16px; height: 16px; display: block; }
+
+    .icon-blur.is-qq,
+    .btn-icon-glass.is-qq {
+        color: var(--brand-qq);
+        background: linear-gradient(160deg, rgba(18, 183, 245, .20), rgba(18, 183, 245, .08));
+        border: .5px solid rgba(18, 183, 245, .18);
+    }
+    .icon-blur.is-tg,
+    .btn-icon-glass.is-tg {
+        color: var(--brand-tg);
+        background: linear-gradient(160deg, rgba(34, 158, 217, .20), rgba(34, 158, 217, .08));
+        border: .5px solid rgba(34, 158, 217, .18);
+    }
+    .icon-blur.is-ks,
+    .btn-icon-glass.is-ks {
+        color: var(--brand-ks);
+        background: linear-gradient(160deg, rgba(255, 80, 0, .18), rgba(255, 80, 0, .06));
+        border: .5px solid rgba(255, 80, 0, .16);
+    }
+
+    .icon-blur .fa-brands,
+    .btn-icon-glass .fa-brands {
+        font-size: 22px;
+        line-height: 1;
+    }
+    .bottom-link .fa-brands {
+        font-size: 15px;
+        line-height: 1;
+    }
+
+    .buttons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+    }
+
+    .btn-glass {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 18px;
+        border-radius: var(--r-md);
+        text-decoration: none;
+        color: inherit;
+        background: var(--surface);
+        border: .5px solid var(--line);
+        box-shadow:
+            var(--shadow-btn),
+            inset 0 1px 0 rgba(255, 255, 255, .46);
+        transition: background .2s ease,
+                    transform .18s var(--ease-fast),
+                    box-shadow .22s ease;
+    }
+
+    .btn-glass:active {
+        transform: scale(.985);
+        background: var(--surface-hover);
+    }
+
+    .btn-icon-glass {
+        flex: 0 0 44px;
+        width: 44px; height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        color: var(--accent);
+        background: linear-gradient(160deg, var(--chip-1), var(--chip-2));
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .55),
+            0 1px 3px rgba(20, 50, 90, .05);
+    }
+
+    .btn-content { flex: 1; min-width: 0; }
+    .btn-title {
+        font-size: 16px;
+        font-weight: 620;
+        letter-spacing: -.1px;
+        color: var(--ink);
+    }
+    .btn-desc {
+        margin-top: 3px;
+        font-size: 13px;
+        line-height: 1.35;
+        color: var(--ink-soft);
+    }
+
+    .badge-glass {
+        flex: 0 0 auto;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 520;
+        color: var(--accent);
+        background: var(--badge-bg);
+        transition: background .55s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .btn-glass:hover {
+            background: var(--surface-hover);
+            box-shadow:
+                var(--shadow-btn-hover),
+                inset 0 1px 0 rgba(255, 255, 255, .55);
+        }
+        .section:hover::before,
+        .device-info:hover::before {
+            opacity: .45;
+        }
+        .mini-btn:hover { background: var(--surface-hover); }
+        .icon-btn:hover { background: var(--surface-hover); }
+        .bottom-link:hover { background: var(--surface); }
+        .footer-link:hover { background: var(--badge-bg); }
+    }
+
+    .device-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .device-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 640;
+        color: var(--ink);
+    }
+    .device-status {
+        padding: 4px 12px;
+        border-radius: 26px;
+        font-size: 13px;
+        color: var(--accent);
+        background: var(--badge-bg);
+        transition: background .2s ease, color .2s ease;
+    }
+    .device-status.is-offline {
+        color: #c06a6a;
+        background: rgba(190, 90, 90, .18);
+    }
+    [data-theme="dark"] .device-status.is-offline {
+        color: #f0a0a0;
+        background: rgba(200, 100, 100, .20);
+    }
+
+    .device-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+        gap: 16px 20px;
+    }
+    .device-item { min-width: 0; }
+    .device-label {
+        display: block;
+        font-size: 12px;
+        letter-spacing: .2px;
+        color: var(--ink-mute);
+    }
+    .device-label i {
+        display: inline-block;
+        margin-right: 4px;
+        width: 12px;
+        font-size: 10px;
+        opacity: .65;
+        text-align: center;
+        vertical-align: -1px;
+    }
+    .device-value {
+        display: inline-block;
+        margin-top: 4px;
+        font-size: 16px;
+        font-weight: 560;
+        color: var(--ink);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+    }
+
+    .device-value.is-loading {
+        min-width: 76px;
+        height: 18px;
+        padding: 0;
+        color: transparent;
+        background: var(--surface);
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+    }
+    .device-value.is-loading::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--surface-hover), transparent);
+        animation: shimmer 1.5s ease-in-out infinite;
+        transform: translateX(-100%);
+    }
+    @keyframes shimmer {
+        0%   { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    .reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+        transition: opacity .5s ease, transform .5s var(--ease);
+    }
+
+    .glass-bottom-bar {
+        position: fixed;
+        left: 50%;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        z-index: 100;
+        width: min(520px, calc(100% - 28px));
+        display: flex;
+        justify-content: space-around;
+        gap: 4px;
+        padding: 8px 12px;
+        border-radius: 40px;
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, .18) 0%,
+                transparent 40%),
+            var(--bar-bg);
+        -webkit-backdrop-filter: blur(30px) saturate(170%) brightness(1.01);
+        backdrop-filter: blur(30px) saturate(170%) brightness(1.01);
+        border: .5px solid var(--glass-border);
+        box-shadow:
+            0 8px 22px rgba(20, 50, 90, .10),
+            0 2px 5px rgba(20, 50, 90, .05),
+            inset 0 1px 0 var(--glass-hl);
+        transition: background .55s ease, border-color .55s ease;
+    }
+
+    .bottom-link {
+        position: relative;
+        flex: 1 1 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 6px 11px;
+        border-radius: 32px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--accent);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background .18s ease, transform .16s var(--ease-fast);
+    }
+    .bottom-link:active {
+        background: var(--surface-hover);
+        transform: scale(.97);
+    }
+    .bottom-link.is-active {
+        background: var(--badge-bg);
+        font-weight: 620;
+    }
+    .bottom-link.is-active::after {
+        content: '';
+        position: absolute;
+        bottom: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: .85;
+    }
+    .bottom-link i,
+    .bottom-link .ico-sm {
+        display: inline-block;
+        transition: transform .28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bottom-link.is-active i,
+    .bottom-link.is-active .ico-sm {
+        transform: scale(1.18);
+    }
+
+    .back-top {
+        position: fixed;
+        right: 18px;
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        z-index: 120;
+        width: 42px; height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: .5px solid var(--glass-border);
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(26px) saturate(170%) brightness(1.01);
+        backdrop-filter: blur(26px) saturate(170%) brightness(1.01);
+        box-shadow:
+            0 6px 18px rgba(20, 50, 90, .12),
+            inset 0 1px 0 var(--glass-hl);
+        color: var(--accent);
+        font-size: 14px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition: opacity .22s ease, transform .24s var(--ease),
+                    visibility 0s linear .22s, background .18s ease;
+    }
+    .back-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity .22s ease, transform .24s var(--ease),
+                    visibility 0s linear 0s, background .18s ease;
+    }
+    .back-top:active { transform: scale(.95); }
+    @media (hover: hover) and (pointer: fine) {
+        .back-top:hover { background: var(--surface-hover); }
+    }
+
+    /* ============================================================
+       ★ 弹窗 — morph 精修版
+       分层：
+         wrap  负责位移（translate），快速曲线
+         modal 负责缩放（scale）+ 圆角（border-radius），稍慢曲线
+       关闭：
+         内容立即淡出
+         弹窗本体延迟 40ms 后开始缩回按钮
+         位移用快曲线，缩放稍慢跟随
+       ============================================================ */
+    .glass-modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(100, 130, 170, .22);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        visibility: hidden;
+        opacity: 0;
+        /* 关闭：背景延迟 300ms 淡出，580ms 后隐藏 */
+        transition: opacity .28s ease .30s, visibility 0s linear .58s;
+    }
+    .glass-modal-overlay.is-open {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity .14s ease, visibility 0s linear 0s;
+    }
+
+    .glass-modal-overlay.is-no-transition,
+    .glass-modal-overlay.is-no-transition .glass-modal-wrap,
+    .glass-modal-overlay.is-no-transition .glass-modal,
+    .glass-modal-overlay.is-no-transition .glass-modal * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    /* ★ 位移层：从按钮中心位移到弹窗中心 */
+    .glass-modal-wrap {
+        transform-origin: center center;
+        transform: translate(var(--ox, 0px), var(--oy, 0px));
+        /* 关闭时位移用快曲线 */
+        transition: transform .48s var(--ease-slide-out);
+        will-change: transform;
+    }
+    .glass-modal-overlay.is-open .glass-modal-wrap {
+        transform: translate(0, 0);
+        /* 打开时位移用快速起步的 iOS 曲线 */
+        transition: transform .58s var(--ease-slide-in);
+    }
+
+    /* ★ 缩放层：按钮尺寸 morph 到弹窗尺寸 + 圆角 morph */
+    .glass-modal {
+        width: 300px;
+        max-width: 100%;
+        max-height: 78vh;
+        overflow-y: auto;
+        padding: 20px 18px 16px;
+        border-radius: var(--br, 32px);
+        text-align: center;
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, .18) 0%,
+                transparent 40%),
+            var(--glass);
+        -webkit-backdrop-filter: blur(32px) saturate(170%) brightness(1.01);
+        backdrop-filter: blur(32px) saturate(170%) brightness(1.01);
+        border: .5px solid var(--glass-border);
+        box-shadow:
+            0 16px 38px rgba(10, 30, 60, .16),
+            0 5px 10px rgba(10, 30, 60, .07),
+            inset 0 1px 0 var(--glass-hl);
+        transform-origin: center center;
+        transform: scale(var(--os, 0.35));
+        opacity: 0;
+        will-change: transform, border-radius, opacity;
+        /* ★ 关闭：缩放延迟 40ms（等位移先启动），圆角同步；opacity 延迟到 340ms 淡出 */
+        transition:
+            transform .48s var(--ease-slide-out) .04s,
+            border-radius .48s var(--ease-slide-out) .04s,
+            opacity .18s ease .34s;
+    }
+
+    /* ★ 打开：位移快曲线 + 缩放稍慢跟到位 + 圆角同步 + opacity 快速淡入 */
+    .glass-modal-overlay.is-open .glass-modal {
+        transform: scale(1);
+        border-radius: 32px;
+        opacity: 1;
+        transition:
+            transform .58s var(--ease-scale-in),
+            border-radius .58s var(--ease-scale-in),
+            opacity .18s ease .04s;
+    }
+
+    /* ===================== 内容元素 — 快速入场 / 立即退出 ===================== */
+    .glass-modal h3,
+    .glass-modal .modal-block,
+    .glass-modal .modal-actions,
+    .glass-modal .modal-hint {
+        opacity: 0;
+        transform: translateY(6px);
+        /* ★ 关闭时：立即淡出（无延迟，短时长） */
+        transition:
+            opacity .12s ease,
+            transform .16s var(--ease-fast);
+    }
+
+    /* 打开：morph 中后段依次浮现 */
+    .glass-modal-overlay.is-open .glass-modal h3 {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity .28s ease .14s,
+            transform .4s var(--ease) .14s;
+    }
+    .glass-modal-overlay.is-open .glass-modal .modal-block:nth-child(1) {
+        opacity: 1; transform: none;
+        transition:
+            opacity .28s ease .18s,
+            transform .4s var(--ease) .18s;
+    }
+    .glass-modal-overlay.is-open .glass-modal .modal-block:nth-child(2) {
+        opacity: 1; transform: none;
+        transition:
+            opacity .28s ease .22s,
+            transform .4s var(--ease) .22s;
+    }
+    .glass-modal-overlay.is-open .glass-modal .modal-block:nth-child(3) {
+        opacity: 1; transform: none;
+        transition:
+            opacity .28s ease .26s,
+            transform .4s var(--ease) .26s;
+    }
+    .glass-modal-overlay.is-open .glass-modal .modal-block:nth-child(4) {
+        opacity: 1; transform: none;
+        transition:
+            opacity .28s ease .30s,
+            transform .4s var(--ease) .30s;
+    }
+    .glass-modal-overlay.is-open .glass-modal .modal-actions {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity .28s ease .32s,
+            transform .4s var(--ease) .32s;
+    }
+    .glass-modal-overlay.is-open .glass-modal .modal-hint {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity .28s ease .36s,
+            transform .4s var(--ease) .36s;
+    }
+
+    .modal-title-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 2px;
+    }
+    .glass-modal h3 {
+        display: inline-block;
+        font-size: 18px;
+        font-weight: 640;
+        color: var(--ink);
+    }
+    .modal-title-row::after {
+        content: '';
+        position: absolute;
+        bottom: -9px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .modal-read-badge {
+        display: none;
+        padding: 2px 7px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 560;
+        letter-spacing: .3px;
+        color: var(--accent);
+        background: var(--badge-bg);
+    }
+    .glass-modal.is-read .modal-read-badge { display: inline-block; }
+    .glass-modal.is-read .modal-title-row::after { display: none; }
+
+    .modal-content {
+        margin: 18px 0 14px;
+        text-align: left;
+    }
+
+    .modal-block {
+        padding: 9px 11px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: .5px solid var(--line);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+        margin-bottom: 8px;
+    }
+    .modal-block:last-child { margin-bottom: 0; }
+
+    .modal-block h4 {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12.5px;
+        font-weight: 640;
+        letter-spacing: .2px;
+        color: var(--accent);
+        margin-bottom: 4px;
+    }
+    .modal-block h4::before {
+        content: '';
+        display: inline-block;
+        width: 3.5px;
+        height: 3.5px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: .75;
+    }
+    .modal-block p {
+        font-size: 13px;
+        line-height: 1.58;
+        color: var(--ink-soft);
+        text-align: left;
+    }
+
+    .modal-changelog {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .modal-changelog li {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 4px 0;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--ink-soft);
+    }
+    .modal-changelog li + li {
+        border-top: .5px dashed var(--line);
+    }
+    .modal-changelog .ver {
+        flex: 0 0 auto;
+        padding: 1px 7px;
+        border-radius: 20px;
+        font-size: 10.5px;
+        font-weight: 640;
+        color: var(--accent);
+        background: var(--badge-bg);
+        white-space: nowrap;
+    }
+
+    .modal-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .modal-btn {
+        padding: 9px 26px;
+        border: none;
+        border-radius: 40px;
+        font-size: 15px;
+        font-weight: 560;
+        letter-spacing: .2px;
+        font-family: inherit;
+        color: var(--accent);
+        background: var(--badge-bg);
+        cursor: pointer;
+        transition:
+            background .15s ease,
+            transform .42s cubic-bezier(0.16, 1.6, 0.3, 1);
+    }
+    .modal-btn:active {
+        background: var(--surface-hover);
+        transform: scale(.90);
+        transition:
+            background .12s ease,
+            transform .12s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .modal-icon-btn {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: .5px solid var(--line);
+        background: var(--surface);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .40);
+        color: var(--accent);
+        font-size: 13px;
+        cursor: pointer;
+        transition: background .18s ease, transform .18s var(--ease-fast);
+    }
+    .modal-icon-btn:active {
+        transform: scale(.92);
+        background: var(--surface-hover);
+    }
+    .modal-icon-btn i { pointer-events: none; }
+    @media (hover: hover) and (pointer: fine) {
+        .modal-icon-btn:hover { background: var(--surface-hover); }
+    }
+
+    .modal-hint {
+        margin: 11px 0 0;
+        font-size: 11px;
+        letter-spacing: .3px;
+        color: var(--ink-mute);
+        opacity: .72;
+        text-align: center;
+    }
+    .modal-hint kbd {
+        display: inline-block;
+        padding: 1px 5px;
+        margin: 0 2px;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--surface);
+        border: .5px solid var(--line);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+
+    .glass-modal.qr-modal { width: 260px; }
+
+    .qr-box {
+        width: 160px;
+        height: 160px;
+        margin: 12px auto 10px;
+        padding: 7px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow:
+            0 4px 14px rgba(20, 50, 90, .08),
+            inset 0 1px 0 rgba(255, 255, 255, .9);
+    }
+    .qr-box img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        object-fit: contain;
+    }
+
+    .glass-modal-overlay.is-open .qr-box img {
+        animation: qrPop .58s cubic-bezier(0.16, 1.6, 0.3, 1) .34s both;
+    }
+    @keyframes qrPop {
+        0%   { transform: scale(.5); opacity: 0; }
+        100% { transform: scale(1);  opacity: 1; }
+    }
+
+    .glass-modal .qr-hint {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+    }
+
+    /* ===================== 按钮联动 ===================== */
+    .footer-link.is-pressed,
+    .mini-btn.is-pressed,
+    .icon-btn.is-pressed {
+        transform: scale(.90);
+        transition: transform .1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .footer-link.is-snapping,
+    .mini-btn.is-snapping,
+    .icon-btn.is-snapping {
+        animation: btnSnap .5s cubic-bezier(0.16, 1.5, 0.3, 1);
+    }
+    @keyframes btnSnap {
+        0%   { transform: scale(.90); }
+        55%  { transform: scale(1.10); }
+        100% { transform: scale(1); }
+    }
+
+    /* 涟漪：单圈、更淡 */
+    .ripple {
+        position: fixed;
+        pointer-events: none;
+        z-index: 1998;
+        border-radius: 50%;
+        background: radial-gradient(circle,
+            var(--accent) 0%,
+            rgba(42, 107, 158, .30) 35%,
+            transparent 70%);
+        opacity: 0;
+        transform: scale(.35);
+        animation: rippleExpand .5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform, opacity;
+    }
+    @keyframes rippleExpand {
+        0%   { opacity: .16; transform: scale(.35); }
+        50%  { opacity: .10; }
+        100% { opacity: 0;   transform: scale(1.65); }
+    }
+
+    .ripple.ripple-out {
+        animation: rippleCollapse .5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes rippleCollapse {
+        0%   { opacity: .14; transform: scale(1.3); }
+        100% { opacity: 0;   transform: scale(.35); }
+    }
+
+    /* 幽灵回弹：平滑曲线 */
+    .ghost {
+        position: fixed;
+        pointer-events: none;
+        z-index: 1999;
+        border-radius: 32px;
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        backdrop-filter: blur(24px) saturate(160%);
+        border: .5px solid var(--glass-border);
+        box-shadow:
+            0 12px 30px rgba(10, 30, 60, .14),
+            inset 0 1px 0 var(--glass-hl);
+        will-change: transform, opacity;
+        transition:
+            transform .46s var(--ease-slide-out),
+            opacity .32s ease .14s,
+            border-radius .46s var(--ease-slide-out);
+        transform-origin: center center;
+    }
+
+    .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        z-index: 3000;
+        transform: translate(-50%, 12px);
+        padding: 10px 22px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .24s ease, transform .24s var(--ease);
+    }
+    .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    footer { margin-top: 20px; text-align: center; }
+
+    .footer-glass {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+        padding: 14px 26px;
+        border-radius: var(--r-xl);
+    }
+    .footer-glass::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 45%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        opacity: .40;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .footer-copy {
+        font-size: 13px;
+        color: var(--ink-soft);
+        opacity: .88;
+    }
+    .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 8px;
+    }
+    .footer-link {
+        padding: 4px 12px;
+        border-radius: 30px;
+        font-size: 13px;
+        color: var(--accent);
+        text-decoration: none;
+        cursor: pointer;
+        transition: background .15s ease, transform .18s var(--ease-fast);
+    }
+    .footer-link:active {
+        transform: scale(.95);
+        background: var(--badge-bg);
+    }
+
+    @media (max-width: 880px) {
+        body { padding: 18px 16px calc(100px + env(safe-area-inset-bottom, 0px)); }
+        .two-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        .profile-card { position: static; }
+        .header-glass {
+            flex-direction: column;
+            text-align: center;
+            padding: 16px 20px;
+        }
+        .header-meta { justify-content: center; }
+        .logo { font-size: 23px; }
+        .glass-container { gap: 20px; }
+    }
+
+    @media (max-width: 380px) {
+        .bottom-link { font-size: 12px; padding: 9px 2px 11px; }
+        .bottom-link .fa-brands,
+        .bottom-link .ico-sm { display: none; }
+        .status-value { font-size: 13px; }
+        .pill { font-size: 12.5px; padding: 6px 11px; }
+        .device-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .badge-glass { display: none; }
+        .mini-btn { font-size: 12px; padding: 8px 4px; gap: 4px; }
+        .mini-btn i { display: none; }
+        .glass-modal { width: 280px; padding: 18px 16px 14px; }
+        .glass-modal.qr-modal { width: 240px; }
+        .qr-box { width: 140px; height: 140px; }
+        .modal-btn { padding: 8px 22px; font-size: 14px; }
+        .modal-icon-btn { width: 32px; height: 32px; font-size: 12px; }
+        .footer-link { font-size: 12px; padding: 4px 9px; }
+        .verified-badge { width: 18px; height: 18px; font-size: 9px; }
+        .section-tag { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+            transition-delay: 0s !important;
+        }
+        .orb { display: none; }
+        body.modal-active .glass-container { transform: none; opacity: 1; }
+    }
+
+    @media print {
+        body { padding: 0; background: #fff; }
+        .bg-orbs, .glass-bottom-bar, .back-top, .reading-progress,
+        .skip-link, .header-meta, .profile-actions, .visit-info,
+        .glass-modal-overlay, .ripple, .ghost, footer { display: none !important; }
+        .glass { box-shadow: none; border: 1px solid #ddd; background: #fff; }
+        .two-columns { grid-template-columns: 1fr; }
+        body.modal-active .glass-container { transform: none; opacity: 1; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+        background: var(--badge-bg);
+        border-radius: 20px;
+        transition: background .2s ease;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+    }
+</style>
+</head>
+
+<body id="top">
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+<div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+</div>
+
+<div class="glass-container" id="main-content">
+
+    <header class="header-glass glass">
+        <div class="brand">
+            <h1 class="logo">T^T项目导航页</h1>
+            <p class="brand-sub">T-T Innovation · Official Portal</p>
+        </div>
+
+        <div class="header-meta">
+            <div class="pill" aria-hidden="true">
+                <i class="fa-regular fa-clock"></i>
+                <span id="clockDisplay">--:--:--</span>
+            </div>
+
+            <div class="status-indicator" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-value" id="uptimeDisplay">—</span>
+                <span class="status-label">稳定运行中</span>
+            </div>
+
+            <button class="icon-btn" id="themeToggle" type="button"
+                    aria-label="切换深浅色主题" title="切换主题 (T)">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="two-columns">
+
+        <aside class="profile-card glass">
+            <div class="avatar-ring">
+                <div class="avatar-glass">
+                    <span class="avatar-fallback" aria-hidden="true">T^T</span>
+                    <img id="avatarImg"
+                         src="https://i.imgs.ovh/2026/12/14/700a2510518b80517bd88d4b7510df93.jpg"
+                         alt="T^T的头像"
+                         width="114" height="114"
+                         decoding="async" fetchpriority="high"
+                         onerror="this.remove()">
+                </div>
+            </div>
+
+            <div class="profile-name-row">
+                <p class="profile-name">T^T</p>
+                <span class="verified-badge" aria-label="官方认证" title="官方认证">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                </span>
+            </div>
+            <p class="profile-role">项目频道：@NHDH0</p>
+            <p class="profile-desc">苦厄难夺凌云志，不死终有出头日</p>
+            <p class="visit-info" id="visitInfo"></p>
+
+            <div class="profile-actions">
+                <button class="mini-btn" id="shareBtn" type="button">
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> 分享
+                </button>
+                <button class="mini-btn" id="copyBtn" type="button">
+                    <i class="fa-solid fa-link" aria-hidden="true"></i> 复制
+                </button>
+                <button class="mini-btn" id="qrBtn" type="button">
+                    <i class="fa-solid fa-qrcode" aria-hidden="true"></i> 二维码
+                </button>
+            </div>
+        </aside>
+
+        <div class="stack">
+
+            <section class="section glass" id="qq-section">
+                <div class="section-header">
+                    <div class="icon-blur is-qq" aria-hidden="true">
+                        <i class="fa-brands fa-qq"></i>
+                    </div>
+                    <h2 class="section-title">
+                        QQ 频道
+                        <span class="section-tag">热门</span>
+                    </h2>
+                </div>
+                <div class="buttons-grid">
+                    <a class="btn-glass"
+                       href="https://pd.qq.com/s/9w75q3jz7?b=9"
+                       target="_blank" rel="noopener noreferrer">
+                        <div class="btn-icon-glass is-qq" aria-hidden="true">
+                            <i class="fa-brands fa-qq"></i>
+                        </div>
+                        <div class="btn-content">
+                            <div class="btn-title">QQ 频道</div>
+                            <div class="btn-desc">加入频道 · 获取最新动态</div>
+                        </div>
+                        <div class="badge-glass">QQ</div>
+                    </a>
+                </div>
+            </section>
+
+            <section class="section glass" id="tg-section">
+                <div class="section-header">
+                    <div class="icon-blur is-tg" aria-hidden="true">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                    <h2 class="section-title">
+                        项目频道
+                        <span class="section-tag">官方</span>
+                    </h2>
+                </div>
+                <div class="buttons-grid">
+                    <a class="btn-glass"
+                       href="https://t.me/NHDH0"
+                       target="_blank" rel="noopener noreferrer">
+                        <div class="btn-icon-glass is-tg" aria-hidden="true">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <div class="btn-content">
+                            <div class="btn-title">Telegram 频道</div>
+                            <div class="btn-desc">加入频道 · 获取最新动态</div>
+                        </div>
+                        <div class="badge-glass">频道</div>
+                    </a>
+                </div>
+            </section>
+
+            <section class="section glass" id="contact-section">
+                <div class="section-header">
+                    <div class="icon-blur is-ks" aria-hidden="true">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5.6"
+                                  fill="currentColor" fill-opacity=".14"
+                                  stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M9.6 7.6v8.8l7.2-4.4z"
+                                  fill="currentColor"
+                                  stroke="currentColor" stroke-width="1.2"
+                                  stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="section-title">
+                        支持与联系
+                        <span class="section-tag">推荐</span>
+                    </h2>
+                </div>
+                <div class="buttons-grid">
+                    <a class="btn-glass"
+                       href="https://v.kuaishou.com/7e1y1w4X"
+                       target="_blank" rel="noopener noreferrer">
+                        <div class="btn-icon-glass is-ks" aria-hidden="true">
+                            <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5.6"
+                                      fill="currentColor" fill-opacity=".14"
+                                      stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M9.6 7.6v8.8l7.2-4.4z"
+                                      fill="currentColor"
+                                      stroke="currentColor" stroke-width="1.2"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="btn-content">
+                            <div class="btn-title">T^T快手</div>
+                            <div class="btn-desc">官方动态 · 最新资讯</div>
+                        </div>
+                        <div class="badge-glass">快手</div>
+                    </a>
+                </div>
+            </section>
+
+            <section class="device-info glass">
+                <div class="device-header">
+                    <h2 class="device-title">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                            <rect x="7" y="2.5" width="10" height="19" rx="2.6"/>
+                            <path d="M10.8 18.5h2.4"/>
+                        </svg>
+                        设备信息
+                    </h2>
+                    <span class="device-status" id="deviceStatusBadge">在线</span>
+                </div>
+
+                <div class="device-details">
+                    <div class="device-item">
+                        <span class="device-label">
+                            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                            设备类型
+                        </span>
+                        <span class="device-value is-loading" id="deviceTypeLabel"></span>
+                    </div>
+                    <div class="device-item">
+                        <span class="device-label">
+                            <i class="fa-solid fa-window-maximize" aria-hidden="true"></i>
+                            操作系统
+                        </span>
+                        <span class="device-value is-loading" id="osLabel"></span>
+                    </div>
+                    <div class="device-item">
+                        <span class="device-label">
+                            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                            浏览器
+                        </span>
+                        <span class="device-value is-loading" id="browserLabel"></span>
+                    </div>
+                    <div class="device-item">
+                        <span class="device-label">
+                            <i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i>
+                            屏幕
+                        </span>
+                        <span class="device-value is-loading" id="screenLabel"></span>
+                    </div>
+                    <div class="device-item">
+                        <span class="device-label">
+                            <i class="fa-solid fa-wifi" aria-hidden="true"></i>
+                            网络状态
+                        </span>
+                        <span class="device-value" id="netStatusLabel">在线</span>
+                    </div>
+                    <div class="device-item">
+                        <span class="device-label">
+                            <i class="fa-solid fa-battery-three-quarters" aria-hidden="true"></i>
+                            电池电量
+                        </span>
+                        <span class="device-value is-loading" id="batteryValueLabel"></span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-glass glass">
+            <p class="footer-copy">© 2026 T^T 创新科技 | 保留所有权利</p>
+            <nav class="footer-links">
+                <a href="#" class="footer-link" id="aboutBtn">关于项目</a>
+                <a href="#" class="footer-link" id="changelogBtn">更新日志</a>
+                <a href="#" class="footer-link" id="termsBtn">使用条款</a>
+                <a href="#" class="footer-link" id="privacyBtn">隐私政策</a>
+                <a href="#" class="footer-link" id="disclaimerBtn">免责声明</a>
+            </nav>
+        </div>
+    </footer>
+
+</div>
+
+<nav class="glass-bottom-bar" aria-label="快捷导航">
+    <a class="bottom-link" href="#top" data-spy="top">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3.5l9 7V20a1 1 0 0 1-1 1h-4.5v-6h-7v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        首页
+    </a>
+    <a class="bottom-link" href="https://t.me/NHDH0" data-spy="tg-section"
+       target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+        频道
+    </a>
+    <a class="bottom-link" href="https://pd.qq.com/s/9w75q3jz7?b=9" data-spy="qq-section"
+       target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-qq" aria-hidden="true"></i>
+        Q频道
+    </a>
+    <a class="bottom-link" href="https://v.kuaishou.com/KeqHjspT" data-spy="contact-section"
+       target="_blank" rel="noopener noreferrer">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.6"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M9.6 7.6v8.8l7.2-4.4z" fill="currentColor"/>
+        </svg>
+        联系
+    </a>
+</nav>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<div id="glassModal" class="glass-modal-overlay">
+    <div class="glass-modal-wrap" id="glassModalWrap">
+        <div class="glass-modal" id="glassModalBox" role="dialog" aria-modal="true"
+             aria-labelledby="modalTitle" aria-describedby="modalText">
+            <div class="modal-title-row">
+                <h3 id="modalTitle"></h3>
+                <span class="modal-read-badge" aria-hidden="true">已读</span>
+            </div>
+            <div class="modal-content" id="modalText"></div>
+            <div class="modal-actions">
+                <button class="modal-btn" id="closeModalBtn" type="button">了解</button>
+                <button class="modal-icon-btn" id="modalShareBtn" type="button" aria-label="分享本页">
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p class="modal-hint">按 <kbd>Esc</kbd> 或点击空白关闭</p>
+        </div>
+    </div>
+</div>
+
+<div id="qrOverlay" class="glass-modal-overlay">
+    <div class="glass-modal-wrap" id="qrWrap">
+        <div class="glass-modal qr-modal" id="qrBox" role="dialog" aria-modal="true"
+             aria-labelledby="qrTitle">
+            <div class="modal-title-row">
+                <h3 id="qrTitle">扫码访问本站</h3>
+            </div>
+            <div class="qr-box">
+                <img id="qrImg" alt="当前页面二维码" width="146" height="146">
+            </div>
+            <p class="qr-hint" id="qrHint">正在生成二维码…</p>
+            <div class="modal-actions">
+                <button class="modal-btn" id="closeQrBtn" type="button">关闭</button>
+            </div>
+            <p class="modal-hint">按 <kbd>Esc</kbd> 或点击空白关闭</p>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var CONFIG = {
+        launchTime: '2024-03-01T00:00:00+08:00',
+        themeKey:   'tt-theme',
+        visitKey:   'tt-visits',
+        firstKey:   'tt-first',
+        readKey:    'tt-read-v1',
+        themeDuration: 960
+    };
+
+    var $   = function (id) { return document.getElementById(id); };
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+
+    /* ================= 主题 ================= */
+    var root      = document.documentElement;
+    var themeBtn  = $('themeToggle');
+    var themeIcon = themeBtn.querySelector('i');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeIcon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        if (themeMeta) {
+            themeMeta.setAttribute('content', theme === 'dark' ? '#0b1420' : '#eef4fc');
+        }
+    }
+
+    function getExpandRadius(x, y) {
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var dx = Math.max(x, w - x);
+        var dy = Math.max(y, h - y);
+        return Math.hypot(dx, dy) * 1.05;
+    }
+
+    function toggleTheme(e) {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+
+        var x, y;
+        if (e && (typeof e.clientX === 'number' && (e.clientX || e.clientY))) {
+            x = e.clientX;
+            y = e.clientY;
+        } else {
+            var rect = themeBtn.getBoundingClientRect();
+            x = rect.left + rect.width / 2;
+            y = rect.top  + rect.height / 2;
+        }
+
+        var maxRadius = getExpandRadius(x, y);
+
+        var reduced = false;
+        try {
+            reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (err) {}
+
+        var hasVT = typeof document.startViewTransition === 'function';
+
+        if (reduced) {
+            applyTheme(next);
+            try { localStorage.setItem(CONFIG.themeKey, next); } catch (err2) {}
+        } else if (hasVT) {
+            root.classList.add('vt-active');
+
+            var transition;
+            try {
+                transition = document.startViewTransition(function () {
+                    applyTheme(next);
+                    try { localStorage.setItem(CONFIG.themeKey, next); } catch (err3) {}
+                });
+            } catch (err4) {
+                root.classList.remove('vt-active');
+                applyTheme(next);
+                try { localStorage.setItem(CONFIG.themeKey, next); } catch (err5) {}
+                toast(next === 'dark' ? '已切换到深色模式' : '已切换到浅色模式');
+                return;
+            }
+
+            transition.ready.then(function () {
+                document.documentElement.animate(
+                    {
+                        clipPath: [
+                            'circle(0px at ' + x + 'px ' + y + 'px)',
+                            'circle(' + maxRadius + 'px at ' + x + 'px ' + y + 'px)'
+                        ]
+                    },
+                    {
+                        duration: CONFIG.themeDuration,
+                        easing: 'cubic-bezier(0.45, 0, 0.25, 1)',
+                        pseudoElement: '::view-transition-new(root)'
+                    }
+                );
+            }).catch(function () {});
+
+            try {
+                transition.finished.then(function () {
+                    root.classList.remove('vt-active');
+                }).catch(function () {
+                    root.classList.remove('vt-active');
+                });
+            } catch (err6) {
+                setTimeout(function () { root.classList.remove('vt-active'); },
+                           CONFIG.themeDuration + 200);
+            }
+        } else {
+            applyTheme(next);
+            try { localStorage.setItem(CONFIG.themeKey, next); } catch (err7) {}
+        }
+
+        toast(next === 'dark' ? '已切换到深色模式' : '已切换到浅色模式');
+    }
+
+    themeBtn.addEventListener('click', toggleTheme);
+
+    try {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSchemeChange = function (e) {
+            var saved = null;
+            try { saved = localStorage.getItem(CONFIG.themeKey); } catch (err) {}
+            if (!saved) applyTheme(e.matches ? 'dark' : 'light');
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
+        else if (mq.addListener) mq.addListener(onSchemeChange);
+    } catch (e) {}
+
+    /* ================= HTML 转义 ================= */
+    function escapeHTML(s) {
+        return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    /* ================= 已读状态管理 ================= */
+    var readMap = {};
+    try {
+        var rawRead = localStorage.getItem(CONFIG.readKey);
+        if (rawRead) readMap = JSON.parse(rawRead) || {};
+    } catch (e) {}
+
+    function isRead(key) { return !!readMap[key]; }
+
+    function markRead(key) {
+        if (!key || readMap[key]) return;
+        readMap[key] = true;
+        try { localStorage.setItem(CONFIG.readKey, JSON.stringify(readMap)); } catch (e) {}
+    }
+
+    /* ================= 问候语 & 访问统计 ================= */
+    function getGreeting() {
+        var h = new Date().getHours();
+        if (h < 5)  return '夜深了，注意休息';
+        if (h < 11) return '早上好';
+        if (h < 13) return '中午好';
+        if (h < 18) return '下午好';
+        return '晚上好';
+    }
+
+    function initVisitInfo() {
+        var visits = 1;
+        var firstDate = '';
+        try {
+            var prev = parseInt(localStorage.getItem(CONFIG.visitKey) || '0', 10);
+            visits = (isNaN(prev) ? 0 : prev) + 1;
+            localStorage.setItem(CONFIG.visitKey, String(visits));
+
+            firstDate = localStorage.getItem(CONFIG.firstKey) || '';
+            if (!firstDate) {
+                firstDate = new Date().toISOString().slice(0, 10);
+                localStorage.setItem(CONFIG.firstKey, firstDate);
+            }
+        } catch (e) {}
+
+        var greeting = getGreeting();
+        var el = $('visitInfo');
+        if (!el) return;
+
+        var iconHTML = '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+
+        if (visits === 1) {
+            el.innerHTML = iconHTML + ' ' + escapeHTML(greeting) + ' · 欢迎首次访问';
+            setTimeout(function () { toast('欢迎访问 T^T 导航页'); }, 800);
+        } else {
+            el.innerHTML = iconHTML + ' ' + escapeHTML(greeting) + ' · 第 ' + visits + ' 次访问';
+            el.title = firstDate ? '首次访问：' + firstDate : '';
+        }
+    }
+
+    /* ================= 时钟 & 运行时长 ================= */
+    var clockEl  = $('clockDisplay');
+    var uptimeEl = $('uptimeDisplay');
+    var launchMs = new Date(CONFIG.launchTime).getTime();
+    var timerId  = null;
+
+    function tickClock() {
+        var d = new Date();
+        clockEl.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+
+    function tickUptime() {
+        var diff = Math.max(0, Date.now() - launchMs);
+        var days = Math.floor(diff / 86400000);
+        diff -= days * 86400000;
+        var hours = Math.floor(diff / 3600000);
+        diff -= hours * 3600000;
+        var mins = Math.floor(diff / 60000);
+        diff -= mins * 60000;
+        var secs = Math.floor(diff / 1000);
+        uptimeEl.textContent = days + '天 ' + pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+    }
+
+    function tickAll() { tickClock(); tickUptime(); }
+
+    function startTimer() {
+        if (timerId) return;
+        tickAll();
+        timerId = setInterval(tickAll, 1000);
+    }
+    function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+        document.body.classList.toggle('is-hidden', document.hidden);
+        if (document.hidden) stopTimer();
+        else startTimer();
+    });
+
+    startTimer();
+
+    /* ================= 头像模糊到清晰 ================= */
+    var avatarImg = $('avatarImg');
+    if (avatarImg) {
+        var markLoaded = function () { avatarImg.classList.add('is-loaded'); };
+        if (avatarImg.complete && avatarImg.naturalWidth > 0) {
+            markLoaded();
+        } else {
+            avatarImg.addEventListener('load', markLoaded);
+            avatarImg.addEventListener('error', markLoaded);
+        }
+    }
+
+    /* ================= 设备信息 ================= */
+    function setDeviceText(id, text) {
+        var el = $(id);
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('is-loading');
+    }
+
+    function updateScreenLabel() {
+        var dpr = window.devicePixelRatio || 1;
+        setDeviceText('screenLabel',
+            window.screen.width + '×' + window.screen.height +
+            (dpr > 1 ? ' · ' + (Math.round(dpr * 100) / 100) + 'x' : ''));
+    }
+
+    function detectDevice() {
+        var ua = navigator.userAgent;
+        var uaData = navigator.userAgentData;
+
+        var type = '桌面设备';
+        if (/iPad|Tablet|PlayBook|Silk/i.test(ua) ||
+            (uaData && uaData.mobile === false && /Android/i.test(ua))) {
+            type = '平板设备';
+        } else if (/Mobi|Android|iPhone|iPod|Windows Phone|BlackBerry/i.test(ua)) {
+            type = '移动设备';
+        }
+        setDeviceText('deviceTypeLabel', type);
+
+        var os = '未知系统';
+        if (/Windows NT 10/i.test(ua))         os = 'Windows 10/11';
+        else if (/Windows NT 6\.3/i.test(ua))  os = 'Windows 8.1';
+        else if (/Windows NT 6\.1/i.test(ua))  os = 'Windows 7';
+        else if (/Windows/i.test(ua))          os = 'Windows';
+        else if (/iPhone|iPad|iPod/i.test(ua)) {
+            var im = ua.match(/OS (\d+)[_.](\d+)/);
+            os = 'iOS' + (im ? ' ' + im[1] + '.' + im[2] : '');
+        } else if (/Mac OS X/i.test(ua)) {
+            var mm = ua.match(/Mac OS X (\d+)[_.](\d+)/);
+            os = 'macOS' + (mm ? ' ' + mm[1] + '.' + mm[2] : '');
+        } else if (/Android/i.test(ua)) {
+            var am = ua.match(/Android (\d+(?:\.\d+)*)/);
+            os = 'Android' + (am ? ' ' + am[1] : '');
+        } else if (/CrOS/i.test(ua))           os = 'ChromeOS';
+        else if (/Linux/i.test(ua))            os = 'Linux';
+        setDeviceText('osLabel', os);
+
+        var browser = '未知浏览器';
+        if (/Edg\//i.test(ua) || /EdgA\//i.test(ua) || /EdgiOS\//i.test(ua)) browser = 'Edge';
+        else if (/OPR\/|Opera/i.test(ua))      browser = 'Opera';
+        else if (/Firefox\//i.test(ua) || /FxiOS\//i.test(ua)) browser = 'Firefox';
+        else if (/Chrome\//i.test(ua))         browser = 'Chrome';
+        else if (/Safari\//i.test(ua))         browser = 'Safari';
+        setDeviceText('browserLabel', browser);
+
+        updateScreenLabel();
+    }
+
+    function updateNetwork() {
+        var online = navigator.onLine;
+        var badge  = $('deviceStatusBadge');
+        var label  = $('netStatusLabel');
+
+        var text = online ? '在线' : '离线';
+        if (online && navigator.connection && navigator.connection.effectiveType) {
+            text = '在线 · ' + navigator.connection.effectiveType.toUpperCase();
+        }
+
+        label.textContent  = text;
+        badge.textContent  = online ? '在线' : '离线';
+        badge.classList.toggle('is-offline', !online);
+    }
+
+    function initBattery() {
+        var el = $('batteryValueLabel');
+        if (!navigator.getBattery) {
+            setDeviceText('batteryValueLabel', '不支持');
+            return;
+        }
+        navigator.getBattery().then(function (bat) {
+            function render() {
+                setDeviceText('batteryValueLabel',
+                    Math.round(bat.level * 100) + '%' + (bat.charging ? ' ⚡' : ''));
+            }
+            render();
+            bat.addEventListener('levelchange', render);
+            bat.addEventListener('chargingchange', render);
+        }).catch(function () {
+            setDeviceText('batteryValueLabel', '不可用');
+        });
+    }
+
+    detectDevice();
+    updateNetwork();
+    initBattery();
+
+    window.addEventListener('online',  updateNetwork);
+    window.addEventListener('offline', updateNetwork);
+    window.addEventListener('resize', updateScreenLabel);
+
+    if (navigator.connection &&
+        typeof navigator.connection.addEventListener === 'function') {
+        navigator.connection.addEventListener('change', updateNetwork);
+    }
+
+    /* ============================================================
+       统一弹窗系统 — morph 精修版
+       ============================================================ */
+    var modalOverlay  = $('glassModal');
+    var modalWrap     = $('glassModalWrap');
+    var modalBox      = $('glassModalBox');
+    var modalTitle    = $('modalTitle');
+    var modalText     = $('modalText');
+    var closeModalBtn = $('closeModalBtn');
+    var modalShareBtn = $('modalShareBtn');
+
+    var qrOverlay = $('qrOverlay');
+    var qrWrap    = $('qrWrap');
+    var qrBox     = $('qrBox');
+    var qrImg     = $('qrImg');
+    var qrHint    = $('qrHint');
+    var closeQrBtn= $('closeQrBtn');
+
+    var activeModal = null;
+    var modalSeq    = 0;
+
+    function createRipple(trigger) {
+        if (!trigger || typeof trigger.getBoundingClientRect !== 'function') return;
+        var rect = trigger.getBoundingClientRect();
+        var base = Math.max(rect.width, rect.height) || 60;
+        var size = base * 2.4;
+
+        var ripple = document.createElement('div');
+        ripple.className = 'ripple';
+        ripple.style.left = (rect.left + rect.width / 2 - size / 2) + 'px';
+        ripple.style.top  = (rect.top  + rect.height / 2 - size / 2) + 'px';
+        ripple.style.width  = size + 'px';
+        ripple.style.height = size + 'px';
+        document.body.appendChild(ripple);
+
+        setTimeout(function () {
+            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+        }, 620);
+    }
+
+    function createRippleOut(trigger) {
+        if (!trigger || typeof trigger.getBoundingClientRect !== 'function') return;
+        var rect = trigger.getBoundingClientRect();
+        var base = Math.max(rect.width, rect.height) || 60;
+        var size = base * 2.2;
+
+        var ripple = document.createElement('div');
+        ripple.className = 'ripple ripple-out';
+        ripple.style.left = (rect.left + rect.width / 2 - size / 2) + 'px';
+        ripple.style.top  = (rect.top  + rect.height / 2 - size / 2) + 'px';
+        ripple.style.width  = size + 'px';
+        ripple.style.height = size + 'px';
+        document.body.appendChild(ripple);
+
+        setTimeout(function () {
+            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+        }, 620);
+    }
+
+    function createGhost(fromRect, toRect, borderRadius) {
+        if (!fromRect || !toRect) return;
+        if (!fromRect.width || !fromRect.height) return;
+
+        var ghost = document.createElement('div');
+        ghost.className = 'ghost';
+        ghost.style.left = fromRect.left + 'px';
+        ghost.style.top  = fromRect.top  + 'px';
+        ghost.style.width  = fromRect.width  + 'px';
+        ghost.style.height = fromRect.height + 'px';
+        ghost.style.borderRadius = (borderRadius || 32) + 'px';
+        ghost.style.opacity = '1';
+        ghost.style.transform = 'scale(1)';
+        document.body.appendChild(ghost);
+
+        void ghost.offsetWidth;
+
+        var fromCx = fromRect.left + fromRect.width  / 2;
+        var fromCy = fromRect.top  + fromRect.height / 2;
+        var toCx   = toRect.left   + toRect.width    / 2;
+        var toCy   = toRect.top    + toRect.height   / 2;
+        var dx = toCx - fromCx;
+        var dy = toCy - fromCy;
+        var sx = toRect.width  / fromRect.width;
+        var sy = toRect.height / fromRect.height;
+        var scale = Math.min(sx, sy);
+        if (scale > 1) scale = 1;
+        if (scale < 0.06) scale = 0.06;
+
+        requestAnimationFrame(function () {
+            ghost.style.transform =
+                'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+            ghost.style.opacity = '0';
+            ghost.style.borderRadius = (24 / Math.max(scale, 0.1)) + 'px';
+        });
+
+        setTimeout(function () {
+            if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        }, 540);
+    }
+
+    function pressTrigger(trigger) {
+        if (!trigger || !trigger.classList) return;
+        trigger.classList.remove('is-snapping');
+        trigger.classList.add('is-pressed');
+        setTimeout(function () {
+            trigger.classList.remove('is-pressed');
+        }, 240);
+    }
+
+    function snapTrigger(trigger) {
+        if (!trigger || !trigger.classList) return;
+        trigger.classList.remove('is-pressed');
+        trigger.classList.add('is-snapping');
+        setTimeout(function () {
+            trigger.classList.remove('is-snapping');
+        }, 520);
+    }
+
+    function showModal(overlay, box, trigger, meta) {
+        if (activeModal) hideModal();
+
+        var seq = ++modalSeq;
+
+        overlay.classList.remove('is-closing');
+        overlay.classList.add('is-no-transition');
+
+        /* 1. 重置变量到最终位置和尺寸，便于测量真实尺寸 */
+        overlay.style.setProperty('--ox', '0px');
+        overlay.style.setProperty('--oy', '0px');
+        overlay.style.setProperty('--os', '1');
+        overlay.style.setProperty('--br', '32px');
+
+        void overlay.offsetWidth;
+
+        /* 2. 测量弹窗最终矩形的实际位置 */
+        var boxRect = box.getBoundingClientRect();
+
+        /* 3. 计算按钮到弹窗的偏移 + 缩放比 + 圆角 */
+        if (boxRect.width && boxRect.height && trigger &&
+            typeof trigger.getBoundingClientRect === 'function') {
+            var trRect = trigger.getBoundingClientRect();
+            var boxCx = boxRect.left + boxRect.width  / 2;
+            var boxCy = boxRect.top  + boxRect.height / 2;
+            var trCx  = trRect.left  + trRect.width   / 2;
+            var trCy  = trRect.top   + trRect.height  / 2;
+
+            var dx = trCx - boxCx;
+            var dy = trCy - boxCy;
+
+            var sx = trRect.width  / boxRect.width;
+            var sy = trRect.height / boxRect.height;
+            var scale = Math.min(sx, sy);
+            if (scale < 0.05) scale = 0.05;
+            if (scale > 1) scale = 1;
+
+            /* 圆角反算：起始声明圆角 × scale ≈ 按钮圆角，视觉上圆角一致 */
+            var btnRadius = Math.min(14, trRect.width / 2, trRect.height / 2);
+            var br = Math.min(80, btnRadius / Math.max(scale, 0.15));
+
+            overlay.style.setProperty('--ox', dx.toFixed(1) + 'px');
+            overlay.style.setProperty('--oy', dy.toFixed(1) + 'px');
+            overlay.style.setProperty('--os', scale.toFixed(3));
+            overlay.style.setProperty('--br', br.toFixed(1) + 'px');
+        } else {
+            /* 无 trigger 时：居中缩小 + 默认圆角 */
+            overlay.style.setProperty('--os', '0.45');
+            overlay.style.setProperty('--br', '32px');
+        }
+
+        void overlay.offsetWidth;
+
+        var wrapEl = overlay.querySelector('.glass-modal-wrap');
+        activeModal = {
+            overlay: overlay,
+            wrap: wrapEl,
+            box: box,
+            trigger: trigger,
+            meta: meta || null,
+            lastFocused: document.activeElement
+        };
+
+        pressTrigger(trigger);
+        document.body.classList.add('modal-active');
+
+        if (trigger) createRipple(trigger);
+
+        /* 双层 rAF：先恢复过渡，再触发打开 */
+        requestAnimationFrame(function () {
+            if (seq !== modalSeq) return;
+            overlay.classList.remove('is-no-transition');
+            requestAnimationFrame(function () {
+                if (seq !== modalSeq) return;
+                overlay.classList.add('is-open');
+                document.body.classList.add('no-scroll');
+            });
+        });
+
+        setTimeout(function () {
+            if (seq !== modalSeq) return;
+            if (!activeModal) return;
+            var focusable = box.querySelector(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            if (focusable) {
+                try { focusable.focus(); } catch (e) {}
+            }
+        }, 300);
+    }
+
+    function hideModal() {
+        if (!activeModal) return;
+
+        modalSeq++;
+
+        var m = activeModal;
+        activeModal = null;
+
+        var trigger = m.trigger;
+        var boxRect = m.box.getBoundingClientRect();
+
+        if (trigger && typeof trigger.getBoundingClientRect === 'function') {
+            var trRect = trigger.getBoundingClientRect();
+            var inView = trRect.bottom > 0 && trRect.top < window.innerHeight &&
+                         trRect.right > 0 && trRect.left < window.innerWidth;
+
+            if (inView) {
+                createGhost(
+                    {
+                        left: boxRect.left,
+                        top: boxRect.top,
+                        width: boxRect.width,
+                        height: boxRect.height
+                    },
+                    {
+                        left: trRect.left,
+                        top: trRect.top,
+                        width: trRect.width,
+                        height: trRect.height
+                    },
+                    parseFloat(getComputedStyle(m.box).borderRadius) || 32
+                );
+                createRippleOut(trigger);
+            } else {
+                /* 视野外退化为居中缩小 */
+                createGhost(
+                    {
+                        left: boxRect.left,
+                        top: boxRect.top,
+                        width: boxRect.width,
+                        height: boxRect.height
+                    },
+                    {
+                        left: boxRect.left + boxRect.width / 4,
+                        top: boxRect.top + boxRect.height / 4,
+                        width: boxRect.width / 2,
+                        height: boxRect.height / 2
+                    },
+                    32
+                );
+                m.overlay.style.setProperty('--ox', '0px');
+                m.overlay.style.setProperty('--oy', '0px');
+                m.overlay.style.setProperty('--os', '0.45');
+                m.overlay.style.setProperty('--br', '32px');
+            }
+            snapTrigger(trigger);
+        }
+
+        /* 移除 is-open → wrap 位移回按钮位置，modal 缩小回按钮尺寸 */
+        m.overlay.classList.remove('is-open');
+        m.overlay.classList.remove('is-no-transition');
+
+        if (m.wrap) {
+            m.wrap.style.transition = '';
+            m.wrap.style.transform = '';
+            m.wrap.style.opacity = '';
+        }
+        document.body.classList.remove('no-scroll');
+        document.body.classList.remove('modal-active');
+
+        if (m.lastFocused && typeof m.lastFocused.focus === 'function') {
+            try { m.lastFocused.focus(); } catch (e) {}
+        }
+    }
+
+    function onOverlayClick(overlay) {
+        return function (e) {
+            if (e.target === overlay && activeModal && activeModal.overlay === overlay) {
+                hideModal();
+            }
+        };
+    }
+    modalOverlay.addEventListener('click', onOverlayClick(modalOverlay));
+    qrOverlay.addEventListener('click', onOverlayClick(qrOverlay));
+
+    closeModalBtn.addEventListener('click', function () {
+        if (activeModal && activeModal.meta && activeModal.meta.readKey) {
+            markRead(activeModal.meta.readKey);
+        }
+        hideModal();
+    });
+    closeQrBtn.addEventListener('click', hideModal);
+
+    modalShareBtn.addEventListener('click', function () {
+        sharePage();
+    });
+
+    /* ================= 手势下拉关闭 ================= */
+    function bindDragClose(wrap, overlay) {
+        if (!wrap) return;
+        var drag = null;
+
+        wrap.addEventListener('touchstart', function (e) {
+            if (!activeModal || activeModal.overlay !== overlay) return;
+            if (e.touches.length !== 1) return;
+            drag = {
+                startY: e.touches[0].clientY,
+                currentY: e.touches[0].clientY,
+                dy: 0
+            };
+            wrap.style.transition = 'none';
+        }, { passive: true });
+
+        wrap.addEventListener('touchmove', function (e) {
+            if (!drag) return;
+            if (e.touches.length !== 1) return;
+            drag.currentY = e.touches[0].clientY;
+            drag.dy = drag.currentY - drag.startY;
+
+            if (drag.dy > 0) {
+                var scale = Math.max(0, 1 - drag.dy / 500);
+                wrap.style.transform = 'translate(0, ' + drag.dy + 'px)';
+                wrap.style.opacity = String(scale);
+            }
+        }, { passive: true });
+
+        wrap.addEventListener('touchend', function () {
+            if (!drag) return;
+            var dy = drag.dy;
+            drag = null;
+            wrap.style.transition = '';
+            if (dy > 90) {
+                hideModal();
+            } else {
+                requestAnimationFrame(function () {
+                    wrap.style.transform = '';
+                    wrap.style.opacity = '';
+                });
+            }
+        }, { passive: true });
+
+        wrap.addEventListener('touchcancel', function () {
+            if (!drag) return;
+            drag = null;
+            wrap.style.transition = '';
+            requestAnimationFrame(function () {
+                wrap.style.transform = '';
+                wrap.style.opacity = '';
+            });
+        }, { passive: true });
+    }
+
+    bindDragClose(modalWrap, modalOverlay);
+    bindDragClose(qrWrap, qrOverlay);
+
+    /* ================= 焦点陷阱 ================= */
+    function trapFocus(e) {
+        if (!activeModal) return;
+        if (e.key !== 'Tab') return;
+
+        var focusables = activeModal.box.querySelectorAll(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+
+        var first = focusables[0];
+        var last  = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+            if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+            if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+        }
+    }
+
+    /* ================= 结构化弹窗内容 ================= */
+    var POLICY_MODALS = {
+        about: {
+            title: '关于项目',
+            sections: [
+                {
+                    h: '项目简介',
+                    p: 'T^T 项目是一个面向技术爱好者的开源导航页，聚合官方频道、社交账号等入口。'
+                },
+                {
+                    h: '技术栈',
+                    p: '纯原生 HTML + CSS + JavaScript 构建，零框架依赖。使用 View Transitions API 实现圆形主题扩散，Liquid Glass 视觉语言，响应式适配全端。'
+                },
+                {
+                    h: '无障碍',
+                    p: '支持跳过导航、焦点陷阱、Esc 关闭、键盘快捷键（T 切换主题）、prefers-reduced-motion 降低动效偏好。'
+                }
+            ]
+        },
+        changelog: {
+            title: '更新日志',
+            isChangelog: true,
+            entries: [
+                { ver: 'v4.7', text: 'morph 精修：位移与缩放分层曲线、圆角 morph、关闭时内容先退场再收壳' },
+                { ver: 'v4.6', text: '弹窗 morph：从按钮精确矩形放大，关闭缩小回按钮，去果冻过冲' },
+                { ver: 'v4.5', text: '弹窗缩放强化：固定 0.35 起始 scale，开关幅度始终明显' },
+                { ver: 'v4.4', text: '弹窗动画强化：多段果冻膨胀、内容模糊凝聚、关闭微撑收回、双圈涟漪' },
+                { ver: 'v4.3', text: '回退弹窗过度装饰，恢复简洁视觉，收紧时序' },
+                { ver: 'v4.1', text: '头部光带、官方徽章、区块标签、设备项图标、底栏活跃放大' },
+                { ver: 'v4.0', text: '弹窗打开时背景内容缩放退后，关闭涟漪呼应' },
+                { ver: 'v3.9', text: '新增"关于项目"和"更新日志"两个内容弹窗' },
+                { ver: 'v3.8', text: '弹窗尺寸收紧，主弹窗 300px / 二维码 260px' },
+                { ver: 'v3.7', text: '主题切换圆形扩散时延长时间到 960ms，更柔和' },
+                { ver: 'v3.6', text: '关闭弹窗时使用幽灵回弹，缩回触发按钮位置' },
+                { ver: 'v3.5', text: '打开弹窗时从点击位置果冻膨胀生长' },
+                { ver: 'v3.0', text: 'Liquid Glass 液态玻璃视觉全面升级' }
+            ]
+        },
+        terms: {
+            title: '使用条款',
+            sections: [
+                {
+                    h: '欢迎使用',
+                    p: '欢迎访问 T^T 项目导航页。使用本页面前，请仔细阅读以下条款。'
+                },
+                {
+                    h: '链接说明',
+                    p: '本页面仅作为官方频道与社交账号的入口汇总。所有跳转链接均指向第三方平台，访问后适用该平台自身规则。'
+                },
+                {
+                    h: '使用规范',
+                    p: '请您遵守相应平台的服务条款与相关法律法规，合理、适度地使用本页面提供的所有入口。'
+                }
+            ]
+        },
+        privacy: {
+            title: '隐私政策',
+            sections: [
+                {
+                    h: '信息收集',
+                    p: '本页面不收集、不存储任何个人身份信息。所有数据仅在您的浏览器本地使用。'
+                },
+                {
+                    h: '本地数据',
+                    p: '页面运行过程中会读取设备类型、操作系统、网络状态、电池电量等通用信息，用于本地状态展示，不会上传至任何服务器。'
+                },
+                {
+                    h: '主题与偏好',
+                    p: '您选择深浅色主题、阅读状态等偏好会保存于浏览器 localStorage，仅本机可见。'
+                }
+            ]
+        },
+        disclaimer: {
+            title: '免责声明',
+            sections: [
+                {
+                    h: '信息性质',
+                    p: '本页面所载信息仅供参考，T^T 项目不对第三方平台内容的准确性、完整性或可用性作出任何保证。'
+                },
+                {
+                    h: '链接后果',
+                    p: '因访问第三方链接产生的任何后果由访问者自行承担，与 T^T 项目无关。'
+                },
+                {
+                    h: '条款更新',
+                    p: 'T^T 项目保留随时修改本免责声明的权利，修改后的内容自发布之日起生效。'
+                }
+            ]
+        }
+    };
+
+    function renderPolicySections(sections) {
+        var html = '';
+        for (var i = 0; i < sections.length; i++) {
+            var s = sections[i];
+            html += '<section class="modal-block">' +
+                        '<h4>' + escapeHTML(s.h) + '</h4>' +
+                        '<p>' + escapeHTML(s.p) + '</p>' +
+                    '</section>';
+        }
+        return html;
+    }
+
+    function renderChangelog(entries) {
+        var html = '<section class="modal-block">' +
+                       '<h4>最近升级</h4>' +
+                       '<ul class="modal-changelog">';
+        for (var i = 0; i < entries.length; i++) {
+            var e = entries[i];
+            html += '<li><span class="ver">' + escapeHTML(e.ver) + '</span>' +
+                    '<span>' + escapeHTML(e.text) + '</span></li>';
+        }
+        html += '</ul></section>';
+        return html;
+    }
+
+    function openPolicyModal(key, trigger) {
+        var data = POLICY_MODALS[key];
+        if (!data) return;
+
+        modalTitle.textContent = data.title;
+
+        if (data.isChangelog) {
+            modalText.innerHTML = renderChangelog(data.entries);
+        } else {
+            modalText.innerHTML = renderPolicySections(data.sections);
+        }
+
+        modalBox.classList.toggle('is-read', isRead(key));
+
+        showModal(modalOverlay, modalBox, trigger, { readKey: key });
+    }
+
+    [['aboutBtn', 'about'], ['changelogBtn', 'changelog'],
+     ['termsBtn', 'terms'], ['privacyBtn', 'privacy'], ['disclaimerBtn', 'disclaimer']]
+        .forEach(function (pair) {
+            var el = $(pair[0]);
+            if (el) el.addEventListener('click', function (e) {
+                e.preventDefault();
+                openPolicyModal(pair[1], el);
+            });
+        });
+
+    /* ================= 二维码弹窗 ================= */
+    function openQR(trigger) {
+        qrHint.textContent = '正在生成二维码…';
+        qrImg.style.display = '';
+        var url = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data=' +
+                  encodeURIComponent(location.href);
+        qrImg.onload = function () {
+            qrHint.textContent = '使用手机扫描二维码即可访问';
+        };
+        qrImg.onerror = function () {
+            qrHint.textContent = '二维码加载失败，请尝试复制链接';
+            qrImg.style.display = 'none';
+        };
+        qrImg.src = url;
+        showModal(qrOverlay, qrBox, trigger, null);
+    }
+
+    $('qrBtn').addEventListener('click', function (e) {
+        openQR(e.currentTarget);
+    });
+
+    /* ================= 全局键盘调度 ================= */
+    document.addEventListener('keydown', function (e) {
+        if (activeModal) {
+            if (e.key === 'Escape') { e.preventDefault(); hideModal(); return; }
+            trapFocus(e);
+            return;
+        }
+
+        if (e.isComposing) return;
+        var target = e.target;
+        var tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (target && target.isContentEditable) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === 't' || e.key === 'T') {
+            e.preventDefault();
+            toggleTheme();
+        }
+    });
+
+    /* ================= 提示条 ================= */
+    var toastTimer = null;
+
+    function toast(msg) {
+        var el = document.querySelector('.toast');
+        if (!el) {
+            el = document.createElement('div');
+            el.className = 'toast glass';
+            document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            el.classList.remove('is-visible');
+        }, 2200);
+    }
+
+    /* ================= 复制 / 分享 ================= */
+    function fallbackCopy(text, done) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            done && done();
+        } catch (e) {
+            toast('复制失败，请手动复制');
+        }
+    }
+
+    var copyIconTimer = null;
+    function flashCopyIcon() {
+        var btn  = $('copyBtn');
+        if (!btn) return;
+        var icon = btn.querySelector('i');
+        if (!icon) return;
+        icon.className = 'fa-solid fa-check';
+        clearTimeout(copyIconTimer);
+        copyIconTimer = setTimeout(function () {
+            icon.className = 'fa-solid fa-link';
+        }, 1600);
+    }
+
+    function copyLink() {
+        var url = location.href;
+        var done = function () {
+            toast('链接已复制到剪贴板');
+            flashCopyIcon();
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(url).then(done).catch(function () {
+                fallbackCopy(url, done);
+            });
+        } else {
+            fallbackCopy(url, done);
+        }
+    }
+
+    function sharePage() {
+        var data = {
+            title: 'T^T项目导航页',
+            text:  'T^T 项目官方导航页',
+            url:   location.href
+        };
+        if (navigator.share) {
+            navigator.share(data).catch(function () { /* 用户取消 */ });
+        } else {
+            copyLink();
+        }
+    }
+
+    $('copyBtn').addEventListener('click', copyLink);
+    $('shareBtn').addEventListener('click', sharePage);
+
+    /* ================= 滚动进场动画 ================= */
+    var revealTargets = document.querySelectorAll(
+        '.section, .device-info, .profile-card'
+    );
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) {
+                    en.target.classList.add('is-revealed');
+                    io.unobserve(en.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        revealTargets.forEach(function (el) {
+            el.classList.add('reveal');
+            io.observe(el);
+        });
+    }
+
+    /* ================= 滚动：进度条 / 回到顶部 / 底栏高亮 ================= */
+    var progressEl = $('readingProgress');
+    var backTop    = $('backTop');
+    var spyMap     = [];
+
+    function initSpy() {
+        var links = document.querySelectorAll('.bottom-link[data-spy]');
+        for (var i = 0; i < links.length; i++) {
+            var link = links[i];
+            var key  = link.getAttribute('data-spy');
+            var el   = key === 'top' ? null : document.getElementById(key);
+            spyMap.push({ link: link, el: el, key: key });
+        }
+    }
+
+    function updateSpy() {
+        var mid = window.innerHeight * 0.35;
+        var activeKey = null;
+
+        if (window.scrollY < 100) {
+            activeKey = 'top';
+        } else {
+            for (var i = 0; i < spyMap.length; i++) {
+                var it = spyMap[i];
+                if (!it.el) continue;
+                var rect = it.el.getBoundingClientRect();
+                if (rect.top <= mid && rect.bottom > mid) activeKey = it.key;
+            }
+        }
+
+        for (var j = 0; j < spyMap.length; j++) {
+            spyMap[j].link.classList.toggle('is-active', spyMap[j].key === activeKey);
+        }
+    }
+
+    var rafPending = false;
+
+    function onScrollFrame() {
+        var doc = document.documentElement;
+        var h   = doc.scrollHeight - window.innerHeight;
+        var pct = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+
+        progressEl.style.transform = 'scaleX(' + pct + ')';
+        backTop.classList.toggle('is-visible', window.scrollY > 320);
+        updateSpy();
+
+        rafPending = false;
+    }
+
+    function onScroll() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(onScrollFrame);
+    }
+
+    initSpy();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScrollFrame();
+
+    backTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ================= 初始化访问统计 ================= */
+    initVisitInfo();
+
+})();
+</script>
+
+</body>
+</html>
